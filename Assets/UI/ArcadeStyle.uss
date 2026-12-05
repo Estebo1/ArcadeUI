@@ -1,0 +1,318 @@
+.root-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.screen-panel {
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* --- PANTALLA 1: MENÚ PRINCIPAL --- */
+.menu-top-band {
+    height: 23%;
+    background-color: rgb(252, 223, 224);
+    border-top-width: 8px;
+    border-bottom-width: 6px;
+    border-left-width: 6px;
+    border-right-width: 6px;
+    border-top-color: rgb(25, 25, 25);
+    border-bottom-color: rgb(25, 25, 25);
+    border-left-color: rgb(255, 115, 0);
+    border-right-color: rgb(25, 25, 25);
+    padding-left: 24px;
+    padding-right: 24px;
+    padding-top: 10px;
+    justify-content: center;
+}
+
+.system-status-label {
+    position: absolute;
+    top: 10px;
+    right: 24px;
+    font-size: 15px;
+    color: rgb(0, 150, 255);
+    -unity-font-style: bold;
+}
+
+.main-title-label {
+    font-size: 74px;
+    color: rgb(10, 10, 10);
+    -unity-font-style: bold;
+    letter-spacing: 3px;
+}
+
+.menu-center-viewport {
+    flex-grow: 1;
+    justify-content: flex-end;
+    padding-bottom: 18px;
+    /* Color de respaldo por si no hay cámara 3D detrás */
+    background-color: rgba(45, 55, 65, 0.35);
+}
+
+.press-start-banner {
+    width: 100%;
+    height: 36px;
+    background-color: rgb(255, 128, 0);
+    align-items: center;
+    justify-content: center;
+}
+
+.press-start-text {
+    font-size: 22px;
+    color: rgb(10, 10, 10);
+    -unity-font-style: bold;
+}
+
+.menu-bottom-band {
+    height: 21%;
+    background-color: rgb(252, 223, 224);
+    border-top-width: 6px;
+    border-bottom-width: 8px;
+    border-left-width: 6px;
+    border-right-width: 6px;
+    border-color: rgb(25, 25, 25);
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.stripes-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.diagonal-stripe {
+    width: 34px;
+    height: 115%;
+    background-color: rgb(12, 12, 12);
+    margin-left: 16px;
+    margin-right: 16px;
+    rotate: 22deg;
+}
+
+/* --- PANTALLA 2: SELECCIÓN DE MECHA --- */
+.select-header {
+    height: 18%;
+}
+
+.section-title-label {
+    font-size: 52px;
+    color: rgb(10, 10, 10);
+    -unity-font-style: bold;
+}
+
+.select-cards-row {
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(18, 22, 28, 0.85);
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+.mecha-card {
+    width: 260px;
+    height: 330px;
+    margin-left: 18px;
+    margin-right: 18px;
+    background-color: rgb(252, 223, 224);
+    border-width: 4px;
+    border-color: rgb(40, 40, 40);
+    border-radius: 4px;
+    padding: 14px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mecha-card-selected {
+    border-width: 6px;
+    border-color: rgb(255, 128, 0);
+    scale: 1.06 1.06;
+}
+
+.mecha-code {
+    font-size: 16px;
+    color: rgb(0, 140, 240);
+    -unity-font-style: bold;
+}
+
+.mecha-name {
+    font-size: 32px;
+    color: rgb(12, 12, 12);
+    -unity-font-style: bold;
+}
+
+.mecha-preview-box {
+    width: 140px;
+    height: 140px;
+    border-width: 3px;
+    border-color: rgb(20, 20, 20);
+}
+
+.preview-striker {
+    background-color: rgb(255, 128, 0);
+}
+
+.preview-bastion {
+    background-color: rgb(65, 125, 190);
+}
+
+.preview-phantom {
+    background-color: rgb(155, 75, 200);
+}
+
+.mecha-stat {
+    font-size: 18px;
+    color: rgb(20, 20, 20);
+    -unity-font-style: bold;
+}
+
+.select-footer {
+    height: 14%;
+}
+
+/* --- PANTALLA 3: HUD EN JUEGO --- */
+.hud-transparent {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.hud-top-bar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 18px 24px;
+}
+
+.hud-pilot-box {
+    width: 320px;
+    background-color: rgba(252, 223, 224, 0.92);
+    border-left-width: 6px;
+    border-left-color: rgb(255, 128, 0);
+    padding: 10px 14px;
+}
+
+.hud-unit-label {
+    font-size: 20px;
+    color: rgb(12, 12, 12);
+    -unity-font-style: bold;
+    margin-bottom: 6px;
+}
+
+.hud-bar-bg {
+    width: 100%;
+    height: 16px;
+    background-color: rgb(30, 30, 30);
+    margin-bottom: 5px;
+}
+
+.hud-hp-fill {
+    width: 85%;
+    height: 100%;
+    background-color: rgb(255, 128, 0);
+}
+
+.energy-bar-bg {
+    height: 10px;
+    margin-bottom: 0px;
+}
+
+.hud-energy-fill {
+    width: 65%;
+    height: 100%;
+    background-color: rgb(0, 160, 255);
+}
+
+.hud-score-box {
+    align-items: center;
+    background-color: rgba(15, 15, 15, 0.85);
+    border-bottom-width: 4px;
+    border-bottom-color: rgb(255, 128, 0);
+    padding: 8px 26px;
+}
+
+.hud-small-tag {
+    font-size: 13px;
+    color: rgb(255, 128, 0);
+    -unity-font-style: bold;
+}
+
+.hud-score-value {
+    font-size: 34px;
+    color: rgb(252, 223, 224);
+    -unity-font-style: bold;
+}
+
+.hud-status-box {
+    width: 240px;
+    height: 68px;
+    background-color: rgba(252, 223, 224, 0.92);
+    padding: 10px 14px;
+    justify-content: flex-end;
+    align-items: flex-end;
+}
+
+.hud-timer-value {
+    font-size: 24px;
+    color: rgb(12, 12, 12);
+    -unity-font-style: bold;
+}
+
+.hud-crosshair-area {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.crosshair-ring {
+    width: 72px;
+    height: 72px;
+    border-width: 3px;
+    border-color: rgba(255, 128, 0, 0.8);
+    border-radius: 36px;
+    align-items: center;
+    justify-content: center;
+}
+
+.crosshair-dot {
+    width: 8px;
+    height: 8px;
+    background-color: rgb(0, 170, 255);
+    border-radius: 4px;
+}
+
+.hud-bottom-bar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px;
+}
+
+.hud-weapon-pill {
+    background-color: rgb(255, 128, 0);
+    padding: 8px 18px;
+}
+
+.hud-weapon-text {
+    font-size: 18px;
+    color: rgb(10, 10, 10);
+    -unity-font-style: bold;
+}
+
+.hud-controls-hint {
+    background-color: rgba(15, 15, 15, 0.85);
+    padding: 8px 16px;
+}
+
+.hud-hint-text {
+    font-size: 15px;
+    color: rgb(252, 223, 224);
+    -unity-font-style: bold;
+}
