@@ -11,7 +11,9 @@
     justify-content: space-between;
 }
 
-/* --- PANTALLA 1: MENÚ PRINCIPAL --- */
+/* =========================================================
+   PANTALLA 1: MENÚ PRINCIPAL (Intacto)
+   ========================================================= */
 .menu-top-band {
     height: 23%;
     background-color: rgb(252, 223, 224);
@@ -49,7 +51,6 @@
     flex-grow: 1;
     justify-content: flex-end;
     padding-bottom: 18px;
-    /* Color de respaldo por si no hay cámara 3D detrás */
     background-color: rgba(45, 55, 65, 0.35);
 }
 
@@ -96,223 +97,346 @@
     rotate: 22deg;
 }
 
-/* --- PANTALLA 2: SELECCIÓN DE MECHA --- */
-.select-header {
-    height: 18%;
+/* =========================================================
+   PANTALLA 2: SELECCIÓN DE PERSONAJE / MECHA
+   ========================================================= */
+.select-top-trim {
+    height: 4%;
+    width: 100%;
+    background-color: rgb(122, 2, 2);
 }
 
-.section-title-label {
-    font-size: 52px;
-    color: rgb(10, 10, 10);
-    -unity-font-style: bold;
-}
-
-.select-cards-row {
-    flex-grow: 1;
-    flex-direction: row;
+.select-top-viewport {
+    height: 32%;
+    width: 100%;
+    background-color: rgba(45, 55, 65, 0.25);
     align-items: center;
     justify-content: center;
-    background-color: rgba(18, 22, 28, 0.85);
-    padding-left: 30px;
-    padding-right: 30px;
 }
 
-.mecha-card {
-    width: 260px;
-    height: 330px;
-    margin-left: 18px;
-    margin-right: 18px;
-    background-color: rgb(252, 223, 224);
-    border-width: 4px;
-    border-color: rgb(40, 40, 40);
-    border-radius: 4px;
-    padding: 14px;
+.select-mecha-title {
+    font-size: 62px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 4px;
+    -unity-text-outline-color: rgb(0, 0, 0);
+    letter-spacing: 2px;
+}
+
+.select-body-panel {
+    height: 64%;
+    width: 100%;
+    background-color: rgb(122, 2, 2);
     flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+}
+
+/* Fila de los 8 Rectángulos Diagonales Amarillos */
+.yellow-slots-row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+    height: 195px;
+    margin-left: 80px;
+    margin-bottom: 24px;
+}
+
+.yellow-slot {
+    width: 58px;
+    height: 138px;
+    background-color: rgb(255, 217, 0);
+    margin-left: 6px;
+    margin-right: 6px;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    rotate: 22deg;
+    scale: 1 1;
+    transition-property: scale, height, background-color;
+    transition-duration: 0.15s;
 }
 
-.mecha-card-selected {
-    border-width: 6px;
-    border-color: rgb(255, 128, 0);
-    scale: 1.06 1.06;
+/* Crece al pasar el cursor por encima y regresa a normal al salir */
+.yellow-slot:hover {
+    height: 185px;
+    scale: 1.12 1.12;
+    background-color: rgb(255, 238, 70);
 }
 
-.mecha-code {
+/* Círculo en el centro de cada rectángulo para poner tu imagen */
+.mecha-circle-placeholder {
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    border-width: 2px;
+    border-color: rgba(20, 20, 20, 0.45);
+    background-color: rgba(255, 255, 255, 0.35);
+    /* Contrarresta la inclinación para que tu imagen salga derechita */
+    rotate: -22deg;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* Retrato grande del Mecha seleccionado a la izquierda (vacío para tu sprite) */
+.selected-mecha-portrait {
+    position: absolute;
+    left: 21%;
+    top: -108px;
+    width: 185px;
+    height: 295px;
+    -unity-background-scale-mode: scale-to-fit;
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Bloque de Estadísticas */
+.stats-container {
+    width: 50%;
+    align-self: center;
+    margin-left: 20px;
+    margin-bottom: 18px;
+    flex-direction: column;
+}
+
+.stat-row {
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+.stat-label {
     font-size: 16px;
-    color: rgb(0, 140, 240);
+    color: rgb(255, 255, 255);
     -unity-font-style: bold;
+    margin-bottom: 2px;
+    padding: 0px;
 }
 
-.mecha-name {
-    font-size: 32px;
-    color: rgb(12, 12, 12);
-    -unity-font-style: bold;
+.stat-line {
+    height: 5px;
 }
 
-.mecha-preview-box {
-    width: 140px;
-    height: 140px;
-    border-width: 3px;
-    border-color: rgb(20, 20, 20);
+.stat-green {
+    background-color: rgb(118, 255, 118);
 }
 
-.preview-striker {
+.stat-cyan {
+    background-color: rgb(85, 245, 255);
+}
+
+.stat-yellow {
+    background-color: rgb(255, 217, 0);
+}
+
+.press-select-banner {
+    width: 100%;
+    height: 30px;
     background-color: rgb(255, 128, 0);
+    align-items: center;
+    justify-content: center;
 }
 
-.preview-bastion {
-    background-color: rgb(65, 125, 190);
+.select-bottom-trim {
+    height: 16px;
+    width: 100%;
+    background-color: rgb(122, 2, 2);
 }
-
-.preview-phantom {
-    background-color: rgb(155, 75, 200);
-}
-
-.mecha-stat {
-    font-size: 18px;
-    color: rgb(20, 20, 20);
-    -unity-font-style: bold;
-}
-
-.select-footer {
-    height: 14%;
-}
-
-/* --- PANTALLA 3: HUD EN JUEGO --- */
-.hud-transparent {
-    background-color: rgba(0, 0, 0, 0);
-}
-
-.hud-top-bar {
+/* =========================================================
+   PANTALLA 3: HUD DE COMBATE
+   ========================================================= */
+.hud-top-section {
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-start;
-    padding: 18px 24px;
+    width: 100%;
 }
 
-.hud-pilot-box {
-    width: 320px;
-    background-color: rgba(252, 223, 224, 0.92);
-    border-left-width: 6px;
-    border-left-color: rgb(255, 128, 0);
-    padding: 10px 14px;
+/* Caja superior izquierda */
+.hud-player-box {
+    width: 34%;
+    background-color: rgba(14, 18, 24, 0.85);
+    padding: 10px 18px 14px 18px;
 }
 
-.hud-unit-label {
+.hud-player-name {
     font-size: 20px;
-    color: rgb(12, 12, 12);
-    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    margin-bottom: 6px;
+    padding: 0px;
+}
+
+.hud-bar-group {
     margin-bottom: 6px;
 }
 
-.hud-bar-bg {
-    width: 100%;
-    height: 16px;
-    background-color: rgb(30, 30, 30);
-    margin-bottom: 5px;
-}
-
-.hud-hp-fill {
-    width: 85%;
-    height: 100%;
-    background-color: rgb(255, 128, 0);
-}
-
-.energy-bar-bg {
-    height: 10px;
-    margin-bottom: 0px;
-}
-
-.hud-energy-fill {
-    width: 65%;
-    height: 100%;
-    background-color: rgb(0, 160, 255);
-}
-
-.hud-score-box {
-    align-items: center;
-    background-color: rgba(15, 15, 15, 0.85);
-    border-bottom-width: 4px;
-    border-bottom-color: rgb(255, 128, 0);
-    padding: 8px 26px;
-}
-
-.hud-small-tag {
+.hud-bar-label {
     font-size: 13px;
-    color: rgb(255, 128, 0);
-    -unity-font-style: bold;
+    color: rgb(225, 230, 235);
+    margin-bottom: 1px;
+    padding: 0px;
 }
 
-.hud-score-value {
-    font-size: 34px;
-    color: rgb(252, 223, 224);
-    -unity-font-style: bold;
+.hud-bar-track {
+    width: 100%;
+    height: 4px;
+    background-color: rgba(120, 130, 145, 0.35);
 }
 
-.hud-status-box {
-    width: 240px;
-    height: 68px;
-    background-color: rgba(252, 223, 224, 0.92);
-    padding: 10px 14px;
-    justify-content: flex-end;
-    align-items: flex-end;
+.hud-bar-fill {
+    height: 100%;
 }
 
-.hud-timer-value {
-    font-size: 24px;
-    color: rgb(12, 12, 12);
-    -unity-font-style: bold;
+.hud-fill-green {
+    background-color: rgb(118, 255, 118);
 }
 
-.hud-crosshair-area {
-    flex-grow: 1;
+.hud-fill-cyan {
+    background-color: rgb(85, 245, 255);
+}
+
+/* Centro superior: Reloj y Alerta */
+.hud-center-header {
     align-items: center;
-    justify-content: center;
+    flex-direction: column;
 }
 
-.crosshair-ring {
-    width: 72px;
-    height: 72px;
-    border-width: 3px;
-    border-color: rgba(255, 128, 0, 0.8);
-    border-radius: 36px;
+.hud-timer-box {
+    background-color: rgba(14, 18, 24, 0.9);
+    padding: 8px 38px 10px 38px;
     align-items: center;
-    justify-content: center;
 }
 
-.crosshair-dot {
-    width: 8px;
+.hud-timer-number {
+    font-size: 32px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+    padding: 0px;
+}
+
+.hud-timer-sub {
+    font-size: 11px;
+    color: rgb(185, 195, 205);
+    padding: 0px;
+}
+
+.hud-alert-banner {
+    margin-top: 24px;
+    background-color: rgba(14, 18, 24, 0.9);
+    padding: 6px 26px;
+}
+
+.hud-alert-label {
+    font-size: 14px;
+    color: rgb(255, 217, 0);
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+}
+
+/* Caja superior derecha: Kaiju */
+.hud-enemy-box {
+    width: 31%;
+    margin-top: 14px;
+    background-color: rgba(14, 18, 24, 0.88);
+    padding: 12px 18px 16px 18px;
+}
+
+.hud-enemy-name {
+    font-size: 16px;
+    color: rgb(235, 105, 95);
+    -unity-font-style: bold;
+    margin-bottom: 8px;
+    padding: 0px;
+}
+
+.hud-enemy-track {
+    width: 100%;
     height: 8px;
-    background-color: rgb(0, 170, 255);
-    border-radius: 4px;
+    background-color: rgba(120, 130, 145, 0.35);
 }
 
-.hud-bottom-bar {
+.hud-enemy-fill {
+    height: 100%;
+    background-color: rgb(235, 105, 95);
+}
+
+/* Zona media: Placeholders vacíos para los puños */
+.hud-middle-section {
+    flex-grow: 1;
     flex-direction: row;
     justify-content: space-between;
+    align-items: flex-end;
+    padding-left: 36px;
+    padding-right: 36px;
+    padding-bottom: 24px;
+}
+
+.hud-fist-placeholder {
+    width: 150px;
+    height: 190px;
+    border-width: 2px;
+    border-color: rgba(255, 60, 60, 0.55);
+    background-color: rgba(255, 0, 0, 0.12);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* Barra inferior con borde superior amarillo y 4 botones direccionales */
+.hud-bottom-dock {
+    width: 100%;
+    height: 112px;
+    background-color: rgb(16, 20, 26);
+    border-top-width: 4px;
+    border-top-color: rgb(255, 217, 0);
     align-items: center;
-    padding: 14px 24px;
+    justify-content: center;
 }
 
-.hud-weapon-pill {
-    background-color: rgb(255, 128, 0);
-    padding: 8px 18px;
+.hud-dpad-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
 }
 
-.hud-weapon-text {
-    font-size: 18px;
-    color: rgb(10, 10, 10);
+.hud-dir-card {
+    width: 96px;
+    height: 88px;
+    background-color: rgb(28, 34, 42);
+    margin-left: 7px;
+    margin-right: 7px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    padding-bottom: 8px;
+    transition-property: background-color, scale;
+    transition-duration: 0.12s;
+}
+
+.hud-dir-card:hover {
+    scale: 1.06 1.06;
+    background-color: rgb(45, 54, 66);
+}
+
+.hud-dir-active {
+    background-color: rgb(255, 217, 0);
+}
+
+.hud-dir-active:hover {
+    background-color: rgb(255, 235, 80);
+}
+
+/* Placeholder vacío dentro de cada cuadro para poner tu imagen de flecha */
+.hud-arrow-placeholder {
+    width: 44px;
+    height: 44px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.35);
+    background-color: rgba(255, 255, 255, 0.12);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.hud-dir-label {
+    font-size: 13px;
+    color: rgb(180, 190, 200);
     -unity-font-style: bold;
+    padding: 0px;
 }
 
-.hud-controls-hint {
-    background-color: rgba(15, 15, 15, 0.85);
-    padding: 8px 16px;
-}
-
-.hud-hint-text {
-    font-size: 15px;
-    color: rgb(252, 223, 224);
-    -unity-font-style: bold;
+.hud-dir-label-active {
+    color: rgb(15, 15, 15);
 }

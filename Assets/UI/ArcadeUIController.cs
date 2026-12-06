@@ -2,28 +2,56 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 [RequireComponent(typeof(UIDocument))]
-public class ArcadeUIController : MonoBehaviour
+public class ArcadeUISimulator : MonoBehaviour
 {
-    private enum ScreenState { Menu, CharacterSelect, InGameHUD }
+    [System.Serializable]
+    public struct MechaSlotData
+    {
+        public string mechaName;
+        public Sprite fullPortrait;
+        public Sprite slotIcon;
+        [Range(0.1f, 1f)] public float hp;
+        [Range(0.1f, 1f)] public float stamina;
+        [Range(0.1f, 1f)] public float damage;
+        [Range(0.1f, 1f)] public float defense;
+        [Range(0.1f, 1f)] public float movility;
+    }
+
+    [Header("Datos de los 8 Mechas (Opcional asignar Sprites)")]
+    [SerializeField]
+    private MechaSlotData[] mechas = new MechaSlotData[8]
+    {
+        new MechaSlotData { mechaName = "00 RISER",       hp = 0.66f, stamina = 0.78f, damage = 0.98f, defense = 0.59f, movility = 0.54f },
+        new MechaSlotData { mechaName = "HEAVY ARMS",     hp = 0.92f, stamina = 0.50f, damage = 0.88f, defense = 0.90f, movility = 0.35f },
+        new MechaSlotData { mechaName = "DEATHSCYTHE",    hp = 0.60f, stamina = 0.95f, damage = 0.82f, defense = 0.48f, movility = 0.96f },
+        new MechaSlotData { mechaName = "WING ZERO",      hp = 0.72f, stamina = 0.85f, damage = 0.94f, defense = 0.65f, movility = 0.88f },
+        new MechaSlotData { mechaName = "SANDROCK",       hp = 0.84f, stamina = 0.68f, damage = 0.74f, defense = 0.86f, movility = 0.52f },
+        new MechaSlotData { mechaName = "SHENLONG",       hp = 0.70f, stamina = 0.80f, damage = 0.85f, defense = 0.62f, movility = 0.79f },
+        new MechaSlotData { mechaName = "TALLGEESE",      hp = 0.76f, stamina = 0.90f, damage = 0.86f, defense = 0.70f, movility = 0.92f },
+        new MechaSlotData { mechaName = "Epyon",          hp = 0.80f, stamina = 0.84f, damage = 0.96f, defense = 0.75f, movility = 0.85f }
+    };
+
+    private enum ScreenState { Menu, CharacterSelect }
     private ScreenState currentScreen = ScreenState.Menu;
 
     private VisualElement menuScreen;
     private VisualElement selectScreen;
-    private VisualElement hudScreen;
     private Label pressStartLabel;
-    private Button[] mechaCards = new Button[3];
-    private readonly string[] mechaTitles = { "UNIT-01 // STRIKER", "UNIT-02 // BASTION", "UNIT-03 // PHANTOM" };
-    private int selectedMechaIndex = 0;
-    private Label hudMechaName;
-    private Label hudScoreLabel;
-    private Label hudTimerLabel;
-    private VisualElement hudHpFill;
-    private VisualElement hudEnergyFill;
+    private Label pressSelectLabel;
 
-    private float simTimer = 88f;
-    private int simScore = 14850;
-    private float simHp = 85f;
-    private float simEnergy = 65f;
+    // Elementos de Selección
+    private Label mechaNameLabel;
+    private VisualElement selectedMechaPortrait;
+    private Button[] slotButtons = new Button[8];
+    private VisualElement[] slotThumbs = new VisualElement[8];
+
+    private VisualElement barHP;
+    private VisualElement barStamina;
+    private VisualElement barDamage;
+    private VisualElement barDefense;
+    private VisualElement barMovility;
+
+    private int selectedIndex = 0;
 
     private void OnEnable()
     {
@@ -31,102 +59,103 @@ public class ArcadeUIController : MonoBehaviour
 
         menuScreen = root.Q<VisualElement>("MenuScreen");
         selectScreen = root.Q<VisualElement>("SelectScreen");
-        hudScreen = root.Q<VisualElement>("HudScreen");
         pressStartLabel = root.Q<Label>("PressStartLabel");
+        pressSelectLabel = root.Q<Label>("PressSelectLabel");
 
-        for (int i = 0; i < 3; i++)
+        mechaNameLabel = root.Q<Label>("MechaNameLabel");
+        selectedMechaPortrait = root.Q<VisualElement>("SelectedMechaPortrait");
+
+        barHP = root.Q<VisualElement>("BarHP");
+        barStamina = root.Q<VisualElement>("BarStamina");
+        barDamage = root.Q<VisualElement>("BarDamage");
+        barDefense = root.Q<VisualElement>("BarDefense");
+        barMovility = root.Q<VisualElement>("BarMovility");
+
+        for (int i = 0; i < 8; i++)
         {
             int idx = i;
-            mechaCards[idx] = root.Q<Button>($"BtnMecha{idx}");
-            if (mechaCards[idx] != null)
+            slotButtons[idx] = root.Q<Button>($"SlotBtn{idx}");
+            slotThumbs[idx] = root.Q<VisualElement>($"SlotThumb{idx}");
+
+            if (slotButtons[idx] != null)
             {
-                mechaCards[idx].clicked += () =>
-                {
-                    SelectMecha(idx);
-                    GoToScreen(ScreenState.InGameHUD);
-                };
+                slotButtons[idx].clicked += () => SelectSlot(idx);
+            }
+
+            if (slotThumbs[idx] != null && idx < mechas.Length && mechas[idx].slotIcon != null)
+            {
+                slotThumbs[idx].style.backgroundImage = new StyleBackground(mechas[idx].slotIcon);
+                slotThumbs[idx].style.backgroundColor = Color.clear;
             }
         }
-        hudMechaName = root.Q<Label>("HudMechaName");
-        hudScoreLabel = root.Q<Label>("HudScoreLabel");
-        hudTimerLabel = root.Q<Label>("HudTimerLabel");
-        hudHpFill = root.Q<VisualElement>("HudHpFill");
-        hudEnergyFill = root.Q<VisualElement>("HudEnergyFill");
 
         GoToScreen(ScreenState.Menu);
     }
 
     private void Update()
     {
-        switch (currentScreen)
+        if (currentScreen == ScreenState.Menu)
         {
-            case ScreenState.Menu:
-                if (pressStartLabel != null)
-                {
-                    float alpha = Mathf.PingPong(Time.time * 2f, 1f) > 0.3f ? 1f : 0.15f;
-                    pressStartLabel.style.opacity = alpha;
-                }
-                if (Input.anyKeyDown)
-                {
-                    GoToScreen(ScreenState.CharacterSelect);
-                }
-                break;
+            if (pressStartLabel != null)
+            {
+                pressStartLabel.style.opacity = Mathf.PingPong(Time.time * 2f, 1f) > 0.3f ? 1f : 0.15f;
+            }
 
-            case ScreenState.CharacterSelect:
-                if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
-                    SelectMecha((selectedMechaIndex + 1) % 3);
+            // Cualquier tecla pasa a Selección de Personaje
+            if (Input.anyKeyDown)
+            {
+                GoToScreen(ScreenState.CharacterSelect);
+            }
+        }
+        else if (currentScreen == ScreenState.CharacterSelect)
+        {
+            if (pressSelectLabel != null)
+            {
+                pressSelectLabel.style.opacity = Mathf.PingPong(Time.time * 2f, 1f) > 0.3f ? 1f : 0.15f;
+            }
 
-                if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))
-                    SelectMecha((selectedMechaIndex + 2) % 3);
+            // Navegar entre los 8 slots con A/D o Flechas
+            if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
+                SelectSlot((selectedIndex + 1) % 8);
 
-                if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space))
-                    GoToScreen(ScreenState.InGameHUD);
+            if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))
+                SelectSlot((selectedIndex + 7) % 8);
 
-                if (Input.GetKeyDown(KeyCode.Escape))
-                    GoToScreen(ScreenState.Menu);
-                break;
-
-            case ScreenState.InGameHUD:
-                simTimer = Mathf.Max(0f, simTimer - Time.deltaTime);
-                simEnergy = Mathf.PingPong(Time.time * 25f, 100f);
-
-                if (hudTimerLabel != null)
-                {
-                    int mins = Mathf.FloorToInt(simTimer / 60f);
-                    int secs = Mathf.FloorToInt(simTimer % 60f);
-                    hudTimerLabel.text = $"TIME {mins:00}:{secs:00}";
-                }
-
-                if (hudEnergyFill != null)
-                    hudEnergyFill.style.width = Length.Percent(simEnergy);
-                if (Input.GetKeyDown(KeyCode.Space))
-                {
-                    simScore += 500;
-                    simHp = simHp <= 25f ? 100f : simHp - 15f;
-
-                    if (hudScoreLabel != null) hudScoreLabel.text = simScore.ToString("N0");
-                    if (hudHpFill != null) hudHpFill.style.width = Length.Percent(simHp);
-                }
-                if (Input.GetKeyDown(KeyCode.Escape))
-                    GoToScreen(ScreenState.Menu);
-                break;
+            // ESC regresa al Menú Principal
+            if (Input.GetKeyDown(KeyCode.Escape))
+                GoToScreen(ScreenState.Menu);
         }
     }
 
-    private void SelectMecha(int index)
+    private void SelectSlot(int index)
     {
-        selectedMechaIndex = index;
-        for (int i = 0; i < mechaCards.Length; i++)
+        selectedIndex = index;
+
+        for (int i = 0; i < slotButtons.Length; i++)
         {
-            if (mechaCards[i] == null) continue;
-            if (i == selectedMechaIndex)
-                mechaCards[i].AddToClassList("mecha-card-selected");
+            if (slotButtons[i] == null) continue;
+            if (i == selectedIndex)
+                slotButtons[i].AddToClassList("yellow-slot-active");
             else
-                mechaCards[i].RemoveFromClassList("mecha-card-selected");
+                slotButtons[i].RemoveFromClassList("yellow-slot-active");
         }
 
-        if (hudMechaName != null)
-            hudMechaName.text = mechaTitles[selectedMechaIndex];
+        if (mechas == null || selectedIndex >= mechas.Length) return;
+
+        MechaSlotData data = mechas[selectedIndex];
+        if (mechaNameLabel != null) mechaNameLabel.text = data.mechaName;
+
+        if (selectedMechaPortrait != null && data.fullPortrait != null)
+        {
+            selectedMechaPortrait.style.backgroundImage = new StyleBackground(data.fullPortrait);
+            selectedMechaPortrait.style.backgroundColor = Color.clear;
+        }
+
+        if (barHP != null) barHP.style.width = Length.Percent(data.hp * 100f);
+        if (barStamina != null) barStamina.style.width = Length.Percent(data.stamina * 100f);
+        if (barDamage != null) barDamage.style.width = Length.Percent(data.damage * 100f);
+        if (barDefense != null) barDefense.style.width = Length.Percent(data.defense * 100f);
+        if (barMovility != null) barMovility.style.width = Length.Percent(data.movility * 100f);
     }
 
     private void GoToScreen(ScreenState nextScreen)
@@ -135,9 +164,8 @@ public class ArcadeUIController : MonoBehaviour
 
         if (menuScreen != null) menuScreen.style.display = nextScreen == ScreenState.Menu ? DisplayStyle.Flex : DisplayStyle.None;
         if (selectScreen != null) selectScreen.style.display = nextScreen == ScreenState.CharacterSelect ? DisplayStyle.Flex : DisplayStyle.None;
-        if (hudScreen != null) hudScreen.style.display = nextScreen == ScreenState.InGameHUD ? DisplayStyle.Flex : DisplayStyle.None;
 
         if (nextScreen == ScreenState.CharacterSelect)
-            SelectMecha(selectedMechaIndex);
+            SelectSlot(selectedIndex);
     }
 }

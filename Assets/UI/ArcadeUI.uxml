@@ -1,133 +1,152 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <Style src="ArcadeStyle.uss" />
-
+    <Style src="project://database/Assets/UI/ArcadeStyle.uss?fileID=7433441132597879392&amp;guid=16f166ae9baeb1844af842fb70918b1b&amp;type=3#ArcadeStyle"/>
     <ui:VisualElement name="RootContainer" class="root-container">
-
-        <!-- =========================================================
-             PANTALLA 1: MENÚ PRINCIPAL (Réplica exacta de tu imagen)
-             ========================================================= -->
-        <ui:VisualElement name="MenuScreen" class="screen-panel" style="display: flex;">
-            <!-- Banda Superior -->
+        <ui:VisualElement name="MenuScreen" class="screen-panel" style="display: none;">
             <ui:VisualElement class="menu-top-band">
-                <ui:Label text="SISTEMA 01 / EN LÍNEA" class="system-status-label" />
-                <ui:Label text="Mecha Arcade" class="main-title-label" />
+                <ui:Label text="SISTEMA 01 / EN LÍNEA" class="system-status-label"/>
+                <ui:Label text="Mecha Arcade" class="main-title-label"/>
             </ui:VisualElement>
-
-            <!-- Franja Central Transparente (deja ver la escena 3D o fondo de cámara) -->
             <ui:VisualElement name="MenuCenterViewport" class="menu-center-viewport">
                 <ui:VisualElement class="press-start-banner">
-                    <ui:Label name="PressStartLabel" text="Press any button to start" class="press-start-text" />
+                    <ui:Label name="PressStartLabel" text="Press any button to start" class="press-start-text"/>
                 </ui:VisualElement>
             </ui:VisualElement>
-
-            <!-- Banda Inferior con las 7 franjas diagonales negras -->
             <ui:VisualElement class="menu-bottom-band">
                 <ui:VisualElement class="stripes-container">
-                    <ui:VisualElement class="diagonal-stripe" />
-                    <ui:VisualElement class="diagonal-stripe" />
-                    <ui:VisualElement class="diagonal-stripe" />
-                    <ui:VisualElement class="diagonal-stripe" />
-                    <ui:VisualElement class="diagonal-stripe" />
-                    <ui:VisualElement class="diagonal-stripe" />
-                    <ui:VisualElement class="diagonal-stripe" />
+                    <ui:VisualElement class="diagonal-stripe"/>
+                    <ui:VisualElement class="diagonal-stripe"/>
+                    <ui:VisualElement class="diagonal-stripe"/>
+                    <ui:VisualElement class="diagonal-stripe"/>
+                    <ui:VisualElement class="diagonal-stripe"/>
+                    <ui:VisualElement class="diagonal-stripe"/>
+                    <ui:VisualElement class="diagonal-stripe"/>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
-
-        <!-- =========================================================
-             PANTALLA 2: SELECCIÓN DE PERSONAJE / MECHA
-             ========================================================= -->
         <ui:VisualElement name="SelectScreen" class="screen-panel" style="display: none;">
-            <ui:VisualElement class="menu-top-band select-header">
-                <ui:Label text="SISTEMA 02 / HANGAR DE DESPLIEGUE" class="system-status-label" />
-                <ui:Label text="SELECT UNIT" class="section-title-label" />
+            <ui:VisualElement class="select-top-trim"/>
+            <ui:VisualElement class="select-top-viewport" style="background-color: rgb(0, 0, 0);">
+                <ui:Label name="MechaNameLabel" text="Mecha Name" class="select-mecha-title"/>
             </ui:VisualElement>
-
-            <!-- Contenedor de 3 tarjetas de Mecha -->
-            <ui:VisualElement class="select-cards-row">
-                <!-- Unidad 1 -->
-                <ui:Button name="BtnMecha0" class="mecha-card mecha-card-selected">
-                    <ui:Label text="UNIT-01" class="mecha-code" />
-                    <ui:Label text="STRIKER" class="mecha-name" />
-                    <ui:VisualElement class="mecha-preview-box preview-striker" />
-                    <ui:Label text="SPD: ★★★★☆" class="mecha-stat" />
-                    <ui:Label text="PWR: ★★★☆☆" class="mecha-stat" />
-                </ui:Button>
-
-                <!-- Unidad 2 -->
-                <ui:Button name="BtnMecha1" class="mecha-card">
-                    <ui:Label text="UNIT-02" class="mecha-code" />
-                    <ui:Label text="BASTION" class="mecha-name" />
-                    <ui:VisualElement class="mecha-preview-box preview-bastion" />
-                    <ui:Label text="SPD: ★★☆☆☆" class="mecha-stat" />
-                    <ui:Label text="PWR: ★★★★★" class="mecha-stat" />
-                </ui:Button>
-
-                <!-- Unidad 3 -->
-                <ui:Button name="BtnMecha2" class="mecha-card">
-                    <ui:Label text="UNIT-03" class="mecha-code" />
-                    <ui:Label text="PHANTOM" class="mecha-name" />
-                    <ui:VisualElement class="mecha-preview-box preview-phantom" />
-                    <ui:Label text="SPD: ★★★★★" class="mecha-stat" />
-                    <ui:Label text="PWR: ★★☆☆☆" class="mecha-stat" />
-                </ui:Button>
+            <ui:VisualElement class="select-body-panel">
+                <ui:VisualElement name="YellowSlotsRow" class="yellow-slots-row">
+                    <ui:VisualElement name="Slot0" class="yellow-slot">
+                        <ui:VisualElement name="MechaImage0" class="mecha-circle-placeholder"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="Slot1" class="yellow-slot">
+                        <ui:VisualElement name="MechaImage1" class="mecha-circle-placeholder"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="Slot2" class="yellow-slot">
+                        <ui:VisualElement name="MechaImage2" class="mecha-circle-placeholder"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="Slot3" class="yellow-slot">
+                        <ui:VisualElement name="MechaImage3" class="mecha-circle-placeholder"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="Slot4" class="yellow-slot">
+                        <ui:VisualElement name="MechaImage4" class="mecha-circle-placeholder"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="Slot5" class="yellow-slot">
+                        <ui:VisualElement name="MechaImage5" class="mecha-circle-placeholder"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="Slot6" class="yellow-slot">
+                        <ui:VisualElement name="MechaImage6" class="mecha-circle-placeholder"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="Slot7" class="yellow-slot">
+                        <ui:VisualElement name="MechaImage7" class="mecha-circle-placeholder"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="SelectedMechaPortrait" picking-mode="Ignore" class="selected-mecha-portrait"/>
+                <ui:VisualElement class="stats-container">
+                    <ui:VisualElement class="stat-row">
+                        <ui:Label text="HP" class="stat-label"/>
+                        <ui:VisualElement class="stat-line stat-green" style="width: 66%;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="stat-row">
+                        <ui:Label text="Stamina" class="stat-label"/>
+                        <ui:VisualElement class="stat-line stat-cyan" style="width: 78%;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="stat-row">
+                        <ui:Label text="Damage" class="stat-label"/>
+                        <ui:VisualElement class="stat-line stat-yellow" style="width: 98%;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="stat-row">
+                        <ui:Label text="Defense" class="stat-label"/>
+                        <ui:VisualElement class="stat-line stat-cyan" style="width: 59%;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="stat-row">
+                        <ui:Label text="Movility" class="stat-label"/>
+                        <ui:VisualElement class="stat-line stat-yellow" style="width: 54%;"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="press-select-banner" style="height: 44px;">
+                    <ui:Label name="PressSelectLabel" text="Press select button" class="press-start-text"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="select-bottom-trim"/>
             </ui:VisualElement>
-
-            <!-- Franja inferior de instrucción -->
-            <ui:VisualElement class="menu-bottom-band select-footer">
-                <ui:VisualElement class="press-start-banner">
-                    <ui:Label name="SelectedMechaInfo" text="[A / D] CAMBIAR UNIDAD   |   [ENTER / ESPACIO] DESPLEGAR" class="press-start-text" />
+        </ui:VisualElement>
+        <ui:VisualElement name="HudScreen" class="screen-panel" style="display: none;">
+            <ui:VisualElement class="hud-top-section">
+                <ui:VisualElement class="hud-player-box">
+                    <ui:Label name="HudMechaTitle" text="Mecha Name" class="hud-player-name"/>
+                    <ui:VisualElement class="hud-bar-group">
+                        <ui:Label text="HP" class="hud-bar-label"/>
+                        <ui:VisualElement class="hud-bar-track">
+                            <ui:VisualElement name="HudHpFill" class="hud-bar-fill hud-fill-green" style="width: 82%;"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="hud-bar-group">
+                        <ui:Label text="Stamina" class="hud-bar-label"/>
+                        <ui:VisualElement class="hud-bar-track">
+                            <ui:VisualElement name="HudStaminaFill" class="hud-bar-fill hud-fill-cyan" style="width: 60%;"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="hud-bar-group">
+                        <ui:Label text="Defense" class="hud-bar-label"/>
+                        <ui:VisualElement class="hud-bar-track">
+                            <ui:VisualElement name="HudDefenseFill" class="hud-bar-fill hud-fill-cyan" style="width: 88%;"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="hud-center-header">
+                    <ui:VisualElement class="hud-timer-box">
+                        <ui:Label name="HudMissionTime" text="02:34" class="hud-timer-number"/>
+                        <ui:Label text="Mission Time" class="hud-timer-sub"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="hud-alert-banner">
+                        <ui:Label name="HudAlertText" text="¡ATAQUE LATERAL ENTRANTE!" class="hud-alert-label"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="hud-enemy-box">
+                    <ui:Label name="HudEnemyTitle" text="KAIJU / SECTOR 07" class="hud-enemy-name"/>
+                    <ui:VisualElement class="hud-enemy-track">
+                        <ui:VisualElement name="HudEnemyHpFill" class="hud-enemy-fill" style="width: 68%;"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement picking-mode="Ignore" class="hud-middle-section">
+                <ui:VisualElement name="LeftFistIcon" class="hud-fist-placeholder" style="background-image: url(&quot;project://database/Assets/UI/imagen_2026-12-05_193617745.png?fileID=2800000&amp;guid=c4fed6b5c6753e84aa403d2ad81d2324&amp;type=3#imagen_2026-12-05_193617745&quot;); height: 240px; width: 190px;"/>
+                <ui:VisualElement name="RightFistIcon" class="hud-fist-placeholder" style="background-image: url(&quot;project://database/Assets/UI/imagen_2026-12-05_193617745.png?fileID=2800000&amp;guid=c4fed6b5c6753e84aa403d2ad81d2324&amp;type=3#imagen_2026-12-05_193617745&quot;); width: 190px; height: 240px;"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-bottom-dock">
+                <ui:VisualElement class="hud-dpad-row">
+                    <ui:VisualElement name="BtnDirLeft" class="hud-dir-card hud-dir-active">
+                        <ui:VisualElement name="ArrowLeftIcon" class="hud-arrow-placeholder" style="cursor: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=5923138177525885446&amp;guid=d2e90ce68422b264bbdcc4a3e1f355fd&amp;type=3#arrow-left&quot;); border-left-color: rgb(255, 255, 255); border-right-color: rgb(255, 255, 255); border-top-color: rgb(255, 255, 255); border-bottom-color: rgb(255, 255, 255); background-color: rgba(0, 0, 0, 0); background-image: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-1008301579157283121&amp;guid=d2e90ce68422b264bbdcc4a3e1f355fd&amp;type=3#arrow-left@2x&quot;); -unity-background-image-tint-color: rgb(0, 0, 0);"/>
+                        <ui:Label text="LEFT" class="hud-dir-label hud-dir-label-active"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="BtnDirBack" class="hud-dir-card">
+                        <ui:VisualElement name="ArrowBackIcon" class="hud-arrow-placeholder" style="background-image: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-1304905567622442630&amp;guid=d2e90ce68422b264bbdcc4a3e1f355fd&amp;type=3#arrow-down@2x&quot;);"/>
+                        <ui:Label text="BACK" class="hud-dir-label"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="BtnDirFront" class="hud-dir-card">
+                        <ui:VisualElement name="ArrowFrontIcon" class="hud-arrow-placeholder" style="background-image: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-1087164816274819069&amp;guid=d2e90ce68422b264bbdcc4a3e1f355fd&amp;type=3#arrow-right@2x&quot;);"/>
+                        <ui:Label text="FRONT" class="hud-dir-label"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="BtnDirRight" class="hud-dir-card">
+                        <ui:VisualElement name="ArrowRightIcon" class="hud-arrow-placeholder" style="background-image: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-1087164816274819069&amp;guid=d2e90ce68422b264bbdcc4a3e1f355fd&amp;type=3#arrow-right@2x&quot;);"/>
+                        <ui:Label text="RIGHT" class="hud-dir-label"/>
+                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
-
-        <!-- =========================================================
-             PANTALLA 3: HUD EN JUEGO
-             ========================================================= -->
-        <ui:VisualElement name="HudScreen" class="screen-panel hud-transparent" style="display: none;">
-            <!-- Barra Superior HUD -->
-            <ui:VisualElement class="hud-top-bar">
-                <!-- Info Piloto + Vida + Energía -->
-                <ui:VisualElement class="hud-pilot-box">
-                    <ui:Label name="HudMechaName" text="UNIT-01 // STRIKER" class="hud-unit-label" />
-                    <ui:VisualElement class="hud-bar-bg">
-                        <ui:VisualElement name="HudHpFill" class="hud-hp-fill" />
-                    </ui:VisualElement>
-                    <ui:VisualElement class="hud-bar-bg energy-bar-bg">
-                        <ui:VisualElement name="HudEnergyFill" class="hud-energy-fill" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-
-                <!-- Score y Tiempo Central -->
-                <ui:VisualElement class="hud-score-box">
-                    <ui:Label text="SCORE" class="hud-small-tag" />
-                    <ui:Label name="HudScoreLabel" text="014,850" class="hud-score-value" />
-                </ui:VisualElement>
-
-                <!-- Estado / Radar -->
-                <ui:VisualElement class="hud-status-box">
-                    <ui:Label text="SISTEMA 03 / COMBATE" class="system-status-label" />
-                    <ui:Label name="HudTimerLabel" text="TIME 01:28" class="hud-timer-value" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-
-            <!-- Mira Central Simulada -->
-            <ui:VisualElement class="hud-crosshair-area">
-                <ui:VisualElement class="crosshair-ring">
-                    <ui:VisualElement class="crosshair-dot" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-
-            <!-- Barra Inferior HUD -->
-            <ui:VisualElement class="hud-bottom-bar">
-                <ui:VisualElement class="hud-weapon-pill">
-                    <ui:Label text="WPN-A: PLASMA RIFLE [READY]" class="hud-weapon-text" />
-                </ui:VisualElement>
-                <ui:VisualElement class="hud-controls-hint">
-                    <ui:Label text="[SPACE] SIMULAR DAÑO/SCORE   |   [ESC] VOLVER AL MENÚ" class="hud-hint-text" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
-
     </ui:VisualElement>
 </ui:UXML>
