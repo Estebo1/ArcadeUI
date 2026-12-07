@@ -11,9 +11,6 @@
     justify-content: space-between;
 }
 
-/* =========================================================
-   PANTALLA 1: MENÚ PRINCIPAL (Intacto)
-   ========================================================= */
 .menu-top-band {
     height: 23%;
     background-color: rgb(252, 223, 224);
@@ -31,15 +28,6 @@
     justify-content: center;
 }
 
-.system-status-label {
-    position: absolute;
-    top: 10px;
-    right: 24px;
-    font-size: 15px;
-    color: rgb(0, 150, 255);
-    -unity-font-style: bold;
-}
-
 .main-title-label {
     font-size: 74px;
     color: rgb(10, 10, 10);
@@ -52,20 +40,6 @@
     justify-content: flex-end;
     padding-bottom: 18px;
     background-color: rgba(45, 55, 65, 0.35);
-}
-
-.press-start-banner {
-    width: 100%;
-    height: 36px;
-    background-color: rgb(255, 128, 0);
-    align-items: center;
-    justify-content: center;
-}
-
-.press-start-text {
-    font-size: 22px;
-    color: rgb(10, 10, 10);
-    -unity-font-style: bold;
 }
 
 .menu-bottom-band {
@@ -97,9 +71,6 @@
     rotate: 22deg;
 }
 
-/* =========================================================
-   PANTALLA 2: SELECCIÓN DE PERSONAJE / MECHA
-   ========================================================= */
 .select-top-trim {
     height: 4%;
     width: 100%;
@@ -132,7 +103,6 @@
     position: relative;
 }
 
-/* Fila de los 8 Rectángulos Diagonales Amarillos */
 .yellow-slots-row {
     flex-direction: row;
     align-items: flex-end;
@@ -156,14 +126,12 @@
     transition-duration: 0.15s;
 }
 
-/* Crece al pasar el cursor por encima y regresa a normal al salir */
 .yellow-slot:hover {
     height: 185px;
     scale: 1.12 1.12;
     background-color: rgb(255, 238, 70);
 }
 
-/* Círculo en el centro de cada rectángulo para poner tu imagen */
 .mecha-circle-placeholder {
     width: 44px;
     height: 44px;
@@ -171,12 +139,10 @@
     border-width: 2px;
     border-color: rgba(20, 20, 20, 0.45);
     background-color: rgba(255, 255, 255, 0.35);
-    /* Contrarresta la inclinación para que tu imagen salga derechita */
     rotate: -22deg;
     -unity-background-scale-mode: scale-to-fit;
 }
 
-/* Retrato grande del Mecha seleccionado a la izquierda (vacío para tu sprite) */
 .selected-mecha-portrait {
     position: absolute;
     left: 21%;
@@ -187,7 +153,6 @@
     background-color: rgba(255, 255, 255, 0.18);
 }
 
-/* Bloque de Estadísticas */
 .stats-container {
     width: 50%;
     align-self: center;
@@ -202,15 +167,15 @@
 }
 
 .stat-label {
-    font-size: 16px;
+    font-size: 20px;
     color: rgb(255, 255, 255);
     -unity-font-style: bold;
     margin-bottom: 2px;
-    padding: 0px;
+    padding: 0;
 }
 
 .stat-line {
-    height: 5px;
+    height: 15px;
 }
 
 .stat-green {
@@ -221,26 +186,12 @@
     background-color: rgb(85, 245, 255);
 }
 
-.stat-yellow {
-    background-color: rgb(255, 217, 0);
-}
-
-.press-select-banner {
-    width: 100%;
-    height: 30px;
-    background-color: rgb(255, 128, 0);
-    align-items: center;
-    justify-content: center;
-}
-
 .select-bottom-trim {
     height: 16px;
     width: 100%;
     background-color: rgb(122, 2, 2);
 }
-/* =========================================================
-   PANTALLA 3: HUD DE COMBATE
-   ========================================================= */
+
 .hud-top-section {
     flex-direction: row;
     justify-content: space-between;
@@ -248,18 +199,10 @@
     width: 100%;
 }
 
-/* Caja superior izquierda */
 .hud-player-box {
     width: 34%;
     background-color: rgba(14, 18, 24, 0.85);
     padding: 10px 18px 14px 18px;
-}
-
-.hud-player-name {
-    font-size: 20px;
-    color: rgb(255, 255, 255);
-    margin-bottom: 6px;
-    padding: 0px;
 }
 
 .hud-bar-group {
@@ -270,7 +213,7 @@
     font-size: 13px;
     color: rgb(225, 230, 235);
     margin-bottom: 1px;
-    padding: 0px;
+    padding: 0;
 }
 
 .hud-bar-track {
@@ -279,19 +222,6 @@
     background-color: rgba(120, 130, 145, 0.35);
 }
 
-.hud-bar-fill {
-    height: 100%;
-}
-
-.hud-fill-green {
-    background-color: rgb(118, 255, 118);
-}
-
-.hud-fill-cyan {
-    background-color: rgb(85, 245, 255);
-}
-
-/* Centro superior: Reloj y Alerta */
 .hud-center-header {
     align-items: center;
     flex-direction: column;
@@ -307,13 +237,13 @@
     font-size: 32px;
     color: rgb(255, 255, 255);
     -unity-font-style: bold;
-    padding: 0px;
+    padding: 0;
 }
 
 .hud-timer-sub {
     font-size: 11px;
     color: rgb(185, 195, 205);
-    padding: 0px;
+    padding: 0;
 }
 
 .hud-alert-banner {
@@ -329,20 +259,11 @@
     letter-spacing: 1px;
 }
 
-/* Caja superior derecha: Kaiju */
 .hud-enemy-box {
     width: 31%;
     margin-top: 14px;
     background-color: rgba(14, 18, 24, 0.88);
     padding: 12px 18px 16px 18px;
-}
-
-.hud-enemy-name {
-    font-size: 16px;
-    color: rgb(235, 105, 95);
-    -unity-font-style: bold;
-    margin-bottom: 8px;
-    padding: 0px;
 }
 
 .hud-enemy-track {
@@ -351,12 +272,6 @@
     background-color: rgba(120, 130, 145, 0.35);
 }
 
-.hud-enemy-fill {
-    height: 100%;
-    background-color: rgb(235, 105, 95);
-}
-
-/* Zona media: Placeholders vacíos para los puños */
 .hud-middle-section {
     flex-grow: 1;
     flex-direction: row;
@@ -376,7 +291,6 @@
     -unity-background-scale-mode: scale-to-fit;
 }
 
-/* Barra inferior con borde superior amarillo y 4 botones direccionales */
 .hud-bottom-dock {
     width: 100%;
     height: 112px;
@@ -412,15 +326,10 @@
     background-color: rgb(45, 54, 66);
 }
 
-.hud-dir-active {
-    background-color: rgb(255, 217, 0);
-}
-
 .hud-dir-active:hover {
     background-color: rgb(255, 235, 80);
 }
 
-/* Placeholder vacío dentro de cada cuadro para poner tu imagen de flecha */
 .hud-arrow-placeholder {
     width: 44px;
     height: 44px;
@@ -434,7 +343,7 @@
     font-size: 13px;
     color: rgb(180, 190, 200);
     -unity-font-style: bold;
-    padding: 0px;
+    padding: 0;
 }
 
 .hud-dir-label-active {

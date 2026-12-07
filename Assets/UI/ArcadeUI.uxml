@@ -1,14 +1,14 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/UI/ArcadeStyle.uss?fileID=7433441132597879392&amp;guid=16f166ae9baeb1844af842fb70918b1b&amp;type=3#ArcadeStyle"/>
+    <Style src="project://database/Assets/UI/ArcadeStyle.uss?fileID=7433441132597879392&amp;guid=16f166ae9baeb1844af842fb70918b1b&amp;type=3"/>
     <ui:VisualElement name="RootContainer" class="root-container">
-        <ui:VisualElement name="MenuScreen" class="screen-panel" style="display: none;">
+        <ui:VisualElement name="MenuScreen" class="screen-panel" style="display: flex;">
             <ui:VisualElement class="menu-top-band">
-                <ui:Label text="SISTEMA 01 / EN LÍNEA" class="system-status-label"/>
+                <ui:Label text="SISTEMA 01 / EN LÍNEA" class="system-status-label" style="-unity-text-align: upper-right; color: rgb(0, 255, 138); -unity-font-style: bold-and-italic;"/>
                 <ui:Label text="Mecha Arcade" class="main-title-label" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/SquadaOne-Regular.ttf?fileID=12800000&amp;guid=61131e2ad57193647b45a3f1034ba543&amp;type=3#SquadaOne-Regular&quot;); font-size: 145px;"/>
             </ui:VisualElement>
-            <ui:VisualElement name="MenuCenterViewport" class="menu-center-viewport" style="display: flex;">
-                <ui:VisualElement class="press-start-banner">
-                    <ui:Label name="PressStartLabel" text="Press any button to start" class="press-start-text" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/SquadaOne-Regular.ttf?fileID=12800000&amp;guid=61131e2ad57193647b45a3f1034ba543&amp;type=3#SquadaOne-Regular&quot;);"/>
+            <ui:VisualElement name="MenuCenterViewport" class="menu-center-viewport" style="display: flex; background-image: url(&quot;project://database/Assets/UI/Background.jpg?fileID=2800000&amp;guid=568efef11e2ce6242a35dedc1602c8e9&amp;type=3#Background&quot;);">
+                <ui:VisualElement class="press-start-banner" style="background-color: rgb(255, 0, 51);">
+                    <ui:Label name="PressStartLabel" text="Press any button to start" class="press-start-text" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/SquadaOne-Regular.ttf?fileID=12800000&amp;guid=61131e2ad57193647b45a3f1034ba543&amp;type=3#SquadaOne-Regular&quot;); font-size: 40px; -unity-text-align: upper-center; text-overflow: clip; -unity-font-style: normal;"/>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="menu-bottom-band">
@@ -23,39 +23,39 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="SelectScreen" class="screen-panel" style="display: none;">
+        <ui:VisualElement name="SelectScreen" class="screen-panel" style="display: none; background-image: url(&quot;project://database/Assets/UI/Background.jpg?fileID=2800000&amp;guid=568efef11e2ce6242a35dedc1602c8e9&amp;type=3#Background&quot;); background-color: rgba(0, 0, 0, 0); -unity-background-image-tint-color: rgb(255, 255, 255);">
             <ui:VisualElement class="select-top-trim"/>
-            <ui:VisualElement class="select-top-viewport" style="background-color: rgb(0, 0, 0);">
+            <ui:VisualElement class="select-top-viewport" style="background-color: rgba(0, 0, 0, 0);">
                 <ui:Label name="MechaNameLabel" text="Mecha Name" class="select-mecha-title" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/SquadaOne-Regular.ttf?fileID=12800000&amp;guid=61131e2ad57193647b45a3f1034ba543&amp;type=3#SquadaOne-Regular&quot;); font-size: 119px;"/>
             </ui:VisualElement>
             <ui:VisualElement class="select-body-panel">
                 <ui:VisualElement name="YellowSlotsRow" class="yellow-slots-row">
                     <ui:VisualElement name="Slot0" class="yellow-slot">
-                        <ui:VisualElement name="MechaImage0" class="mecha-circle-placeholder"/>
+                        <ui:VisualElement name="MechaImage0" class="mecha-circle-placeholder" style="background-image: url(&quot;project://database/Assets/UI/images-removebg-preview.png?fileID=2800000&amp;guid=e1f2172b304920c4eb11e0ce8109712a&amp;type=3#images-removebg-preview&quot;);"/>
                     </ui:VisualElement>
                     <ui:VisualElement name="Slot1" class="yellow-slot">
-                        <ui:VisualElement name="MechaImage1" class="mecha-circle-placeholder"/>
+                        <ui:VisualElement name="MechaImage1" class="mecha-circle-placeholder" style="background-image: url(&quot;project://database/Assets/UI/mecha1-removebg-preview.png?fileID=2800000&amp;guid=9776d3db5f6a2314aaa589ed8a48d29e&amp;type=3#mecha1-removebg-preview&quot;);"/>
                     </ui:VisualElement>
                     <ui:VisualElement name="Slot2" class="yellow-slot">
-                        <ui:VisualElement name="MechaImage2" class="mecha-circle-placeholder"/>
+                        <ui:VisualElement name="MechaImage2" class="mecha-circle-placeholder" style="background-image: url(&quot;project://database/Assets/UI/pngtree-detail-mecha-robot-gundams-builded-by-head-arm-body-leg-weapon-png-image_12181687.png?fileID=2800000&amp;guid=f5f629605736b414fb65c0cffbff93fa&amp;type=3#pngtree-detail-mecha-robot-gundams-builded-by-head-arm-body-leg-weapon-png-image_12181687&quot;);"/>
                     </ui:VisualElement>
                     <ui:VisualElement name="Slot3" class="yellow-slot">
-                        <ui:VisualElement name="MechaImage3" class="mecha-circle-placeholder"/>
+                        <ui:VisualElement name="MechaImage3" class="mecha-circle-placeholder" style="background-image: url(&quot;project://database/Assets/UI/images-removebg-preview.png?fileID=2800000&amp;guid=e1f2172b304920c4eb11e0ce8109712a&amp;type=3#images-removebg-preview&quot;);"/>
                     </ui:VisualElement>
                     <ui:VisualElement name="Slot4" class="yellow-slot">
-                        <ui:VisualElement name="MechaImage4" class="mecha-circle-placeholder"/>
+                        <ui:VisualElement name="MechaImage4" class="mecha-circle-placeholder" style="background-image: url(&quot;project://database/Assets/UI/mecha1-removebg-preview.png?fileID=2800000&amp;guid=9776d3db5f6a2314aaa589ed8a48d29e&amp;type=3#mecha1-removebg-preview&quot;);"/>
                     </ui:VisualElement>
                     <ui:VisualElement name="Slot5" class="yellow-slot">
-                        <ui:VisualElement name="MechaImage5" class="mecha-circle-placeholder"/>
+                        <ui:VisualElement name="MechaImage5" class="mecha-circle-placeholder" style="background-image: url(&quot;project://database/Assets/UI/images-removebg-preview.png?fileID=2800000&amp;guid=e1f2172b304920c4eb11e0ce8109712a&amp;type=3#images-removebg-preview&quot;);"/>
                     </ui:VisualElement>
                     <ui:VisualElement name="Slot6" class="yellow-slot">
-                        <ui:VisualElement name="MechaImage6" class="mecha-circle-placeholder"/>
+                        <ui:VisualElement name="MechaImage6" class="mecha-circle-placeholder" style="background-image: url(&quot;project://database/Assets/UI/pngtree-detail-mecha-robot-gundams-builded-by-head-arm-body-leg-weapon-png-image_12181687.png?fileID=2800000&amp;guid=f5f629605736b414fb65c0cffbff93fa&amp;type=3#pngtree-detail-mecha-robot-gundams-builded-by-head-arm-body-leg-weapon-png-image_12181687&quot;);"/>
                     </ui:VisualElement>
                     <ui:VisualElement name="Slot7" class="yellow-slot">
-                        <ui:VisualElement name="MechaImage7" class="mecha-circle-placeholder"/>
+                        <ui:VisualElement name="MechaImage7" class="mecha-circle-placeholder" style="background-image: url(&quot;project://database/Assets/UI/images-removebg-preview.png?fileID=2800000&amp;guid=e1f2172b304920c4eb11e0ce8109712a&amp;type=3#images-removebg-preview&quot;);"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement name="SelectedMechaPortrait" picking-mode="Ignore" class="selected-mecha-portrait"/>
+                <ui:VisualElement name="SelectedMechaPortrait" picking-mode="Ignore" class="selected-mecha-portrait" style="background-image: url(&quot;project://database/Assets/UI/images-removebg-preview.png?fileID=2800000&amp;guid=e1f2172b304920c4eb11e0ce8109712a&amp;type=3#images-removebg-preview&quot;); background-color: rgba(0, 0, 0, 0.557); width: 281px; height: 341px; color: rgb(27, 27, 27); -unity-text-outline-color: rgb(0, 0, 0); -unity-background-image-tint-color: rgb(255, 255, 255); -unity-text-outline-width: 0; border-top-width: 8px; border-right-width: 20px; border-bottom-width: 15px; border-left-width: 15px; border-top-left-radius: 63px; border-top-right-radius: 0; border-bottom-right-radius: 63px; border-bottom-left-radius: 0;"/>
                 <ui:VisualElement class="stats-container">
                     <ui:VisualElement class="stat-row">
                         <ui:Label text="HP" class="stat-label"/>
@@ -63,11 +63,11 @@
                     </ui:VisualElement>
                     <ui:VisualElement class="stat-row">
                         <ui:Label text="Stamina" class="stat-label"/>
-                        <ui:VisualElement class="stat-line stat-cyan" style="width: 78%;"/>
+                        <ui:VisualElement class="stat-line stat-cyan" style="width: 78%; background-color: rgb(187, 255, 85);"/>
                     </ui:VisualElement>
                     <ui:VisualElement class="stat-row">
                         <ui:Label text="Damage" class="stat-label"/>
-                        <ui:VisualElement class="stat-line stat-yellow" style="width: 98%;"/>
+                        <ui:VisualElement class="stat-line stat-yellow" style="width: 98%; background-color: rgb(255, 206, 0);"/>
                     </ui:VisualElement>
                     <ui:VisualElement class="stat-row">
                         <ui:Label text="Defense" class="stat-label"/>
@@ -75,75 +75,66 @@
                     </ui:VisualElement>
                     <ui:VisualElement class="stat-row">
                         <ui:Label text="Movility" class="stat-label"/>
-                        <ui:VisualElement class="stat-line stat-yellow" style="width: 54%;"/>
+                        <ui:VisualElement class="stat-line stat-yellow" style="width: 54%; background-color: rgb(0, 206, 255);"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement class="press-select-banner" style="height: 44px;">
-                    <ui:Label name="PressSelectLabel" text="Press select button" class="press-start-text" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/SquadaOne-Regular.ttf?fileID=12800000&amp;guid=61131e2ad57193647b45a3f1034ba543&amp;type=3#SquadaOne-Regular&quot;); font-size: 30px;"/>
+                <ui:VisualElement class="press-select-banner" style="height: 44px; background-color: rgb(255, 0, 0);">
+                    <ui:Label name="PressSelectLabel" text="Press select button" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/SquadaOne-Regular.ttf?fileID=12800000&amp;guid=61131e2ad57193647b45a3f1034ba543&amp;type=3#SquadaOne-Regular&quot;); font-size: 30px; -unity-font-style: bold; -unity-text-align: upper-center;"/>
                 </ui:VisualElement>
                 <ui:VisualElement class="select-bottom-trim"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="HudScreen" class="screen-panel" style="display: flex;">
+        <ui:VisualElement name="HudScreen" class="screen-panel" style="display: none; background-image: url(&quot;project://database/Assets/UI/HUDBackground.png?fileID=2800000&amp;guid=10339e25fb1b4964bb2f0da4b890d0a7&amp;type=3#HUDBackground&quot;); background-color: rgba(0, 0, 0, 0.341); -unity-background-image-tint-color: rgba(255, 255, 255, 0.682);">
             <ui:VisualElement class="hud-top-section">
-                <ui:VisualElement class="hud-player-box">
-                    <ui:Label name="HudMechaTitle" text="Mecha Name" class="hud-player-name"/>
+                <ui:VisualElement class="hud-player-box" style="margin-top: 17px; margin-right: 17px; margin-bottom: 17px; margin-left: 17px;">
+                    <ui:Label name="HudMechaTitle" text="Mecha Name" style="font-size: 30px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/SquadaOne-Regular.ttf?fileID=12800000&amp;guid=61131e2ad57193647b45a3f1034ba543&amp;type=3#SquadaOne-Regular&quot;); color: rgb(241, 255, 0); -unity-font-style: bold;"/>
                     <ui:VisualElement class="hud-bar-group">
-                        <ui:Label text="HP" class="hud-bar-label"/>
-                        <ui:VisualElement class="hud-bar-track">
-                            <ui:VisualElement name="HudHpFill" class="hud-bar-fill hud-fill-green" style="width: 82%;"/>
+                        <ui:Label text="HP" class="hud-bar-label" style="font-size: 20px; color: rgb(0, 255, 186);"/>
+                        <ui:VisualElement class="hud-bar-track" style="height: 22px;">
+                            <ui:VisualElement name="HudHpFill" style="width: 82%; color: rgb(0, 255, 160); background-color: rgb(0, 255, 107); height: 100%;"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement class="hud-bar-group">
-                        <ui:Label text="Stamina" class="hud-bar-label"/>
-                        <ui:VisualElement class="hud-bar-track">
-                            <ui:VisualElement name="HudStaminaFill" class="hud-bar-fill hud-fill-cyan" style="width: 60%;"/>
-                        </ui:VisualElement>
-                    </ui:VisualElement>
-                    <ui:VisualElement class="hud-bar-group">
-                        <ui:Label text="Defense" class="hud-bar-label"/>
-                        <ui:VisualElement class="hud-bar-track">
-                            <ui:VisualElement name="HudDefenseFill" class="hud-bar-fill hud-fill-cyan" style="width: 88%;"/>
+                        <ui:Label text="Stamina" name="Label" class="hud-bar-label" style="color: rgb(255, 253, 0); font-size: 20px;"/>
+                        <ui:VisualElement class="hud-bar-track" style="height: 22px; width: 626px;">
+                            <ui:VisualElement name="HudStaminaFill" style="width: 60%; background-color: rgb(255, 247, 0); height: 100%;"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement class="hud-center-header">
-                    <ui:VisualElement class="hud-timer-box">
-                        <ui:Label name="HudMissionTime" text="02:34" class="hud-timer-number"/>
-                        <ui:Label text="Mission Time" class="hud-timer-sub"/>
-                    </ui:VisualElement>
-                    <ui:VisualElement class="hud-alert-banner">
-                        <ui:Label name="HudAlertText" text="¡ATAQUE LATERAL ENTRANTE!" class="hud-alert-label"/>
+                    <ui:VisualElement class="hud-timer-box" style="margin-top: 14px; margin-right: 14px; margin-bottom: 14px; margin-left: 14px;">
+                        <ui:Label name="HudMissionTime" text="02:00" enable-rich-text="false" class="hud-timer-number" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/SquadaOne-Regular.ttf?fileID=12800000&amp;guid=61131e2ad57193647b45a3f1034ba543&amp;type=3#SquadaOne-Regular&quot;); font-size: 55px;"/>
+                        <ui:Label text="Mission Time" class="hud-timer-sub" style="font-size: 23px; color: rgb(255, 255, 255); -unity-font-definition: url(&quot;project://database/Library/unity%20default%20resources?fileID=10102&amp;guid=0000000000000000e000000000000000&amp;type=0#LegacyRuntime&quot;);"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement class="hud-enemy-box">
-                    <ui:Label name="HudEnemyTitle" text="KAIJU / SECTOR 07" class="hud-enemy-name"/>
-                    <ui:VisualElement class="hud-enemy-track">
-                        <ui:VisualElement name="HudEnemyHpFill" class="hud-enemy-fill" style="width: 68%;"/>
+                    <ui:Label name="HudEnemyTitle" text="KAIJU" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/SquadaOne-Regular.ttf?fileID=12800000&amp;guid=61131e2ad57193647b45a3f1034ba543&amp;type=3#SquadaOne-Regular&quot;); font-size: 30px; color: rgb(255, 0, 0); -unity-font-style: bold;"/>
+                    <ui:VisualElement class="hud-enemy-track" style="height: 22px;">
+                        <ui:VisualElement name="HudEnemyHpFill" style="width: 50%; height: 100%; background-color: rgb(255, 0, 0);"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement picking-mode="Ignore" class="hud-middle-section">
-                <ui:VisualElement name="LeftFistIcon" class="hud-fist-placeholder" style="background-image: url(&quot;project://database/Assets/UI/imagen_2026-12-05_193617745.png?fileID=2800000&amp;guid=c4fed6b5c6753e84aa403d2ad81d2324&amp;type=3#imagen_2026-12-05_193617745&quot;); height: 321px; width: 254px;"/>
-                <ui:VisualElement name="RightFistIcon" class="hud-fist-placeholder" style="background-image: url(&quot;project://database/Assets/UI/imagen_2026-12-05_193617745.png?fileID=2800000&amp;guid=c4fed6b5c6753e84aa403d2ad81d2324&amp;type=3#imagen_2026-12-05_193617745&quot;); width: 254px; height: 321px;"/>
+            <ui:VisualElement picking-mode="Ignore" class="hud-middle-section" style="background-color: rgba(0, 0, 0, 0);">
+                <ui:VisualElement name="LeftFistIcon" class="hud-fist-placeholder" style="background-image: url(&quot;project://database/Assets/UI/Fist.png?fileID=2800000&amp;guid=c4fed6b5c6753e84aa403d2ad81d2324&amp;type=3#Fist&quot;); height: 321px; width: 254px; background-color: rgba(255, 0, 0, 0.122);"/>
+                <ui:VisualElement name="RightFistIcon" class="hud-fist-placeholder" style="background-image: url(&quot;project://database/Assets/UI/Fist.png?fileID=2800000&amp;guid=c4fed6b5c6753e84aa403d2ad81d2324&amp;type=3#Fist&quot;); width: 254px; height: 321px;"/>
             </ui:VisualElement>
             <ui:VisualElement class="hud-bottom-dock" style="height: 160px;">
                 <ui:VisualElement class="hud-dpad-row">
-                    <ui:VisualElement name="BtnDirLeft" class="hud-dir-card hud-dir-active" style="width: 134px; height: 106px;">
-                        <ui:VisualElement name="ArrowLeftIcon" class="hud-arrow-placeholder" style="cursor: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=5923138177525885446&amp;guid=d2e90ce68422b264bbdcc4a3e1f355fd&amp;type=3#arrow-left&quot;); border-left-color: rgb(255, 255, 255); border-right-color: rgb(255, 255, 255); border-top-color: rgb(255, 255, 255); border-bottom-color: rgb(255, 255, 255); background-color: rgba(0, 0, 0, 0); background-image: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-1008301579157283121&amp;guid=d2e90ce68422b264bbdcc4a3e1f355fd&amp;type=3#arrow-left@2x&quot;); -unity-background-image-tint-color: rgb(0, 0, 0);"/>
-                        <ui:Label text="LEFT" class="hud-dir-label hud-dir-label-active" style="font-size: 20px;"/>
+                    <ui:VisualElement name="BtnDirLeft" class="hud-dir-card" style="width: 134px; height: 106px;">
+                        <ui:VisualElement name="ArrowLeftIcon" class="hud-arrow-placeholder" style="cursor: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=5923138177525885446&amp;guid=d2e90ce68422b264bbdcc4a3e1f355fd&amp;type=3#arrow-left&quot;); border-left-color: rgb(255, 255, 255); border-right-color: rgb(255, 255, 255); border-top-color: rgb(255, 255, 255); border-bottom-color: rgb(255, 255, 255); background-color: rgba(255, 255, 255, 0.122); background-image: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-1008301579157283121&amp;guid=d2e90ce68422b264bbdcc4a3e1f355fd&amp;type=3#arrow-left@2x&quot;); -unity-background-image-tint-color: rgb(255, 255, 255);"/>
+                        <ui:Label text="LEFT" class="hud-dir-label" style="font-size: 20px; color: rgb(255, 255, 255);"/>
                     </ui:VisualElement>
                     <ui:VisualElement name="BtnDirBack" class="hud-dir-card" style="width: 134px; height: 106px;">
                         <ui:VisualElement name="ArrowBackIcon" class="hud-arrow-placeholder" style="background-image: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-1304905567622442630&amp;guid=d2e90ce68422b264bbdcc4a3e1f355fd&amp;type=3#arrow-down@2x&quot;);"/>
-                        <ui:Label text="BACK" name="Label" class="hud-dir-label" style="font-size: 20px;"/>
+                        <ui:Label text="BACK" name="Label" class="hud-dir-label" style="font-size: 20px; color: rgb(255, 255, 255);"/>
                     </ui:VisualElement>
                     <ui:VisualElement name="BtnDirFront" class="hud-dir-card" style="width: 134px; height: 106px;">
                         <ui:VisualElement name="ArrowFrontIcon" class="hud-arrow-placeholder" style="background-image: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-1087164816274819069&amp;guid=d2e90ce68422b264bbdcc4a3e1f355fd&amp;type=3#arrow-right@2x&quot;);"/>
-                        <ui:Label text="FRONT" class="hud-dir-label" style="font-size: 20px;"/>
+                        <ui:Label text="FRONT" class="hud-dir-label" style="font-size: 20px; color: rgb(255, 255, 255);"/>
                     </ui:VisualElement>
                     <ui:VisualElement name="BtnDirRight" class="hud-dir-card" style="width: 134px; height: 106px;">
                         <ui:VisualElement name="ArrowRightIcon" class="hud-arrow-placeholder" style="background-image: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-1087164816274819069&amp;guid=d2e90ce68422b264bbdcc4a3e1f355fd&amp;type=3#arrow-right@2x&quot;);"/>
-                        <ui:Label text="RIGHT" class="hud-dir-label" style="font-size: 20px;"/>
+                        <ui:Label text="RIGHT" class="hud-dir-label" style="font-size: 20px; color: rgb(255, 255, 255);"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
