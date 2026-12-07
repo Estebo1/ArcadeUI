@@ -1,10 +1,10 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/UI/ArcadeStyle.uss?fileID=7433441132597879392&amp;guid=16f166ae9baeb1844af842fb70918b1b&amp;type=3"/>
+    <Style src="project://database/Assets/UI/ArcadeStyle.uss?fileID=7433441132597879392&amp;guid=16f166ae9baeb1844af842fb70918b1b&amp;type=3#ArcadeStyle"/>
     <ui:VisualElement name="RootContainer" class="root-container">
         <ui:VisualElement name="MenuScreen" class="screen-panel" style="display: flex;">
             <ui:VisualElement class="menu-top-band">
                 <ui:Label text="SISTEMA 01 / EN LÍNEA" class="system-status-label" style="-unity-text-align: upper-right; color: rgb(0, 255, 138); -unity-font-style: bold-and-italic;"/>
-                <ui:Label text="Mecha Arcade" class="main-title-label" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/SquadaOne-Regular.ttf?fileID=12800000&amp;guid=61131e2ad57193647b45a3f1034ba543&amp;type=3#SquadaOne-Regular&quot;); font-size: 145px;"/>
+                <ui:Label text="Mecha Brawl" class="main-title-label" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/SquadaOne-Regular.ttf?fileID=12800000&amp;guid=61131e2ad57193647b45a3f1034ba543&amp;type=3#SquadaOne-Regular&quot;); font-size: 145px;"/>
             </ui:VisualElement>
             <ui:VisualElement name="MenuCenterViewport" class="menu-center-viewport" style="display: flex; background-image: url(&quot;project://database/Assets/UI/Background.jpg?fileID=2800000&amp;guid=568efef11e2ce6242a35dedc1602c8e9&amp;type=3#Background&quot;);">
                 <ui:VisualElement class="press-start-banner" style="background-color: rgb(255, 0, 51);">
